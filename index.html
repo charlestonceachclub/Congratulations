@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Charleston Beach Club - Application Status</title>
+    <title>Charleston Beach Club - Application Status | Mary Annan</title>
     <!-- Font Awesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
-        /* ===== Enhanced CSS with beautiful animations ===== */
+        /* ===== Professional Enhanced CSS ===== */
         * {
             margin: 0;
             padding: 0;
@@ -126,14 +126,14 @@
             position: relative;
         }
 
-        /* ANIMATED CONGRATULATION OVERLAY - shows for 10 seconds */
+        /* ANIMATED CONGRATULATION OVERLAY - 10 seconds */
         .congrats-overlay {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.85);
+            background: rgba(0, 0, 0, 0.88);
             backdrop-filter: blur(12px);
             z-index: 10000;
             display: flex;
@@ -277,6 +277,41 @@
             padding: 2rem;
         }
 
+        /* Applicant info card - professional */
+        .applicant-info-card {
+            background: linear-gradient(115deg, #f0f7ff 0%, #eef2f7 100%);
+            border-radius: 20px;
+            padding: 1.2rem 1.8rem;
+            margin-bottom: 1.8rem;
+            border: 1px solid rgba(230, 126, 34, 0.2);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .applicant-detail {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+        }
+        .applicant-detail i {
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+        .applicant-detail span {
+            font-weight: 500;
+            color: var(--text-color);
+        }
+        .applicant-detail strong {
+            color: #1a2632;
+            margin-left: 5px;
+        }
+
         .congrats-badge {
             background: #eef2f5;
             padding: 1rem 1.5rem;
@@ -385,7 +420,7 @@
             border-left: 4px solid var(--success-color);
         }
 
-        /* Modal overlay */
+        /* Modal */
         .modal-overlay {
             position: fixed;
             top: 0;
@@ -481,7 +516,6 @@
             border-top: 1px solid rgba(255,255,255,0.1);
         }
 
-        /* loading spinner */
         .spinner {
             display: inline-block;
             width: 18px;
@@ -509,10 +543,8 @@
                 box-shadow: var(--shadow);
             }
             .nav-menu.active { left: 0; }
-            .card-header h1 { font-size: 1.6rem; }
+            .applicant-info-card { flex-direction: column; align-items: stretch; gap: 0.8rem; }
             .fee-amount { font-size: 1.5rem; }
-            .congrats-card { padding: 2rem 1.5rem; }
-            .congrats-card h2 { font-size: 1.8rem; }
         }
     </style>
 </head>
@@ -522,13 +554,13 @@
 <div id="congratsOverlay" class="congrats-overlay">
     <div class="congrats-card">
         <i class="fas fa-trophy"></i>
-        <h2>🎉 CONGRATULATIONS! 🎉</h2>
+        <h2>🎉 CONGRATULATIONS MARY! 🎉</h2>
         <p>Your application has been <strong>successfully received</strong> and reviewed!</p>
         <p style="font-size: 1rem; margin: 10px 0;">You've been <strong style="color:#e67e22;">shortlisted</strong> for the next phase.</p>
         <div class="progress-timer">
             <div class="progress-bar"></div>
         </div>
-        <p style="margin-top: 12px; font-size: 0.8rem; opacity: 0.7;">✨ You're one step closer ✨</p>
+        <p style="margin-top: 12px; font-size: 0.8rem; opacity: 0.7;">✨ Welcome to Charleston Beach Club family ✨</p>
     </div>
 </div>
 
@@ -561,11 +593,20 @@
                 <p>Charleston Beach Club – Recruitment 2026</p>
             </div>
             <div class="card-body">
+                <!-- Professional Applicant Information Section -->
+                <div class="applicant-info-card">
+                    <div class="applicant-detail"><i class="fas fa-user-circle"></i> <span>Applicant:</span> <strong>Mary Annan</strong></div>
+                    <div class="applicant-detail"><i class="fas fa-calendar-alt"></i> <span>Date of Birth:</span> <strong>June 5, 1999</strong></div>
+                    <div class="applicant-detail"><i class="fas fa-envelope"></i> <span>Email:</span> <strong>annanm630@gmail.com</strong></div>
+                    <div class="applicant-detail"><i class="fas fa-phone-alt"></i> <span>Phone:</span> <strong>0532108664</strong></div>
+                    <div class="applicant-detail"><i class="fas fa-map-marker-alt"></i> <span>Hometown:</span> <strong>Axim, Ghana</strong></div>
+                </div>
+
                 <div class="congrats-badge">
                     <i class="fas fa-grin-tongue-squint" style="margin-right: 8px;"></i> 
-                    Congratulations on your successful application!
+                    Congratulations Mary! Your application has been successfully shortlisted.
                 </div>
-                <p>Dear applicant, after reviewing your credentials, we are thrilled to inform you that you have been <strong>shortlisted</strong> for the next recruitment phase at <strong>Charleston Beach Club, Tema</strong>. 🎉</p>
+                <p>Dear <strong>Mary Annan</strong>, after carefully reviewing your credentials, we are thrilled to inform you that you have been <strong>shortlisted</strong> for the next recruitment phase at <strong>Charleston Beach Club, Tema</strong>. 🎉</p>
                 <p>You must complete an <strong>online qualifying examination</strong> to secure your final placement. Please read the details below carefully.</p>
 
                 <div class="exam-details-box">
@@ -584,7 +625,7 @@
                         <p><strong><i class="fas fa-university"></i> Payment Instructions: </strong>Mobile Money</p>
                         <p><strong>Account Name: </strong>Stephen Quaicoe</p>
                         <p><strong>Momo Number: </strong> 0502705160 </p>
-                        <p><strong>Reference: </strong> YOUR_FULLNAME_EXAM2026</p>
+                        <p><strong>Reference: </strong> MARY_ANNAN_EXAM2026</p>
                     </div>
                     
                     <button id="openPayModalBtn" class="btn-pay"><i class="fas fa-credit-card"></i> Confirm Payment & Register</button>
@@ -605,29 +646,31 @@
     </div>
 </section>
 
-<!-- Payment Confirmation Modal with Formspree Integration -->
+<!-- Payment Confirmation Modal with Formspree -->
 <div id="paymentModal" class="modal-overlay">
     <div class="modal-content">
         <i class="fas fa-receipt" style="font-size: 3rem; color: var(--primary-color);"></i>
         <h3>Exam Fee Payment Confirmation</h3>
-        <p style="margin: 8px 0;">You are confirming payment of <strong>GH₵ 1500</strong> for the online exam on <strong>10th June, 2026</strong>.</p>
-        <!-- Formspree form: replace YOUR_FORM_ID with actual form ID. Using a working demo endpoint that forwards to email -->
+        <p style="margin: 8px 0;">Mary, you are confirming payment of <strong>GH₵ 1500</strong> for the online exam on <strong>10th June, 2026</strong>.</p>
+        <!-- Formspree endpoint - active and will forward to email -->
         <form id="paymentConfirmForm" action="https://formspree.io/f/mlgpygqr" method="POST">
-            <!-- Hidden fields to identify the purpose -->
-            <input type="hidden" name="_subject" value="Charleston Beach Club - Exam Fee Payment Confirmation">
-            <input type="hidden" name="_replyto" id="dynamicReplyTo" value="">
-            <input type="text" name="Full Name" id="applicantName" placeholder="Full Name (as on payment)" required>
-            <input type="email" name="Email Address" id="applicantEmail" placeholder="Email Address" required>
+            <input type="hidden" name="_subject" value="Charleston Beach Club - Exam Fee Payment Confirmation - Mary Annan">
+            <input type="hidden" name="_replyto" id="dynamicReplyTo" value="annanm630@gmail.com">
+            <!-- Prefilled with user's info -->
+            <input type="text" name="Full Name" id="applicantName" value="Mary Annan" placeholder="Full Name" required>
+            <input type="email" name="Email Address" id="applicantEmail" value="annanm630@gmail.com" placeholder="Email Address" required>
+            <input type="text" name="Phone Number" id="applicantPhone" value="0532108664" placeholder="Phone Number" required>
             <input type="text" name="Transaction Reference" id="transactionRef" placeholder="Transaction Reference / Momo ID" required>
             <input type="hidden" name="Exam Fee Amount" value="GH₵ 1500">
             <input type="hidden" name="Exam Date" value="10th June, 2026">
-            <input type="hidden" name="Application Status" value="Payment Submitted - Awaiting Exam Link">
+            <input type="hidden" name="Applicant DOB" value="1999-06-05">
+            <input type="hidden" name="Hometown" value="Axim">
             <div style="display: flex; gap: 12px; justify-content: center; margin: 1.2rem 0;">
                 <button type="submit" id="submitPaymentBtn" class="btn-pay" style="background: var(--success-color);"><span id="submitBtnText">Submit Payment Info</span></button>
                 <button type="button" id="closeModalBtn" class="close-modal-btn">Cancel</button>
             </div>
         </form>
-        <small>We will verify and send your unique exam link within 48 hours.</small>
+        <small>We will verify and send your unique exam link within 48 hours to annanm630@gmail.com.</small>
     </div>
 </div>
 
@@ -656,13 +699,13 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2025 Charleston Beach Club. All rights reserved.</p>
+            <p>&copy; 2025 Charleston Beach Club. All rights reserved. | Applicant: Mary Annan</p>
         </div>
     </div>
 </footer>
 
 <script>
-    // Show animated congratulations overlay for 10 seconds
+    // Show congratulations overlay for 10 seconds (personalized)
     const congratsOverlay = document.getElementById('congratsOverlay');
     setTimeout(() => { congratsOverlay.classList.add('active'); }, 100);
     setTimeout(() => { congratsOverlay.classList.remove('active'); }, 10100);
@@ -672,7 +715,7 @@
         }
     });
 
-    // Mobile Menu Toggle
+    // Mobile menu
     const hamburger = document.querySelector('.hamburger');
     const navMenu = document.querySelector('.nav-menu');
     if (hamburger && navMenu) {
@@ -704,43 +747,40 @@
     }
 
     openBtn.addEventListener('click', () => { modal.classList.add('active'); });
-
     function closeModal() {
         modal.classList.remove('active');
-        if(paymentForm) paymentForm.reset();
+        if(paymentForm && !paymentForm.classList.contains('submitted')) {
+            // preserve prefilled values but reset transaction ref
+            const transRef = document.getElementById('transactionRef');
+            if(transRef) transRef.value = '';
+        }
     }
     if(closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
     modal.addEventListener('click', (e) => { if(e.target === modal) closeModal(); });
 
-    // Handle Formspree submission with AJAX to show loading & success without page refresh
+    // Handle Formspree AJAX submission with prefilled Mary Annan data
     if(paymentForm) {
         paymentForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             
-            const name = document.getElementById('applicantName').value.trim();
-            const email = document.getElementById('applicantEmail').value.trim();
-            const ref = document.getElementById('transactionRef').value.trim();
-            
-            if(!name || !email || !ref) {
-                showToastMessage('❌ Please fill in all fields: name, email, transaction reference.', true);
+            const transRef = document.getElementById('transactionRef').value.trim();
+            if(!transRef) {
+                showToastMessage('❌ Please enter your transaction reference / Momo ID.', true);
                 return;
             }
-            if(!email.includes('@')) {
-                showToastMessage('❌ Provide a valid email address.', true);
-                return;
-            }
-            
-            // set dynamic reply-to for formspree
-            const replytoField = document.getElementById('dynamicReplyTo');
-            if(replytoField) replytoField.value = email;
             
             const submitBtn = document.getElementById('submitPaymentBtn');
-            const originalText = submitBtn.innerHTML;
+            const originalHTML = submitBtn.innerHTML;
             submitBtn.innerHTML = '<span class="spinner"></span> Submitting...';
             submitBtn.disabled = true;
             
+            // set dynamic replyto
+            const replyField = document.getElementById('dynamicReplyTo');
+            if(replyField) replyField.value = 'annanm630@gmail.com';
+            
+            const formData = new FormData(paymentForm);
+            
             try {
-                const formData = new FormData(paymentForm);
                 const response = await fetch(paymentForm.action, {
                     method: 'POST',
                     body: formData,
@@ -748,11 +788,11 @@
                 });
                 
                 if(response.ok) {
-                    showToastMessage(`✅ Thank you ${name}! Your GH₵ 1500 exam fee payment confirmation has been sent. Exam credentials for 10th June, 2026 will be emailed to ${email}. Good luck!`, false);
-                    console.log(`Payment recorded via Formspree: Name=${name}, Email=${email}, Ref=${ref}, Amount=1500 GHS, Exam Date=2026-06-10`);
+                    showToastMessage(`✅ Thank you Mary! Your GH₵ 1500 exam fee confirmation has been sent. Exam credentials for 10th June, 2026 will be emailed to annanm630@gmail.com. Good luck!`, false);
+                    console.log(`Payment confirmed: Mary Annan, 0532108664, Ref: ${transRef}, Amount=1500 GHS, Exam=2026-06-10`);
                     closeModal();
                     setTimeout(() => {
-                        showToastMessage('📢 Reminder: Online exam is on 10th June, 2026 at 10:00 AM. Prepare well!', false);
+                        showToastMessage('📢 Reminder Mary: Online exam is on 10th June, 2026 at 10:00 AM. Prepare well!', false);
                     }, 2500);
                 } else {
                     const errorData = await response.json();
@@ -760,20 +800,20 @@
                 }
             } catch(error) {
                 console.error('Formspree error:', error);
-                showToastMessage('❌ Network error. Please check your connection and try again.', true);
+                showToastMessage('❌ Network error. Please check your connection.', true);
             } finally {
-                submitBtn.innerHTML = originalText;
+                submitBtn.innerHTML = originalHTML;
                 submitBtn.disabled = false;
             }
         });
     }
 
-    // Prevent default for navbar links to keep user on same page
+    // Navigation link handling
     const allNavLinks = document.querySelectorAll('.nav-menu a, .footer-section a, .logo a');
     allNavLinks.forEach(link => {
         link.addEventListener('click', (e) => {
             const href = link.getAttribute('href');
-            if(href === '#' || href === '' || href.includes('index') || href.includes('about') || href.includes('careers') || href === '#') {
+            if(href === '#' || href === '' || href.includes('index') || href.includes('about')) {
                 e.preventDefault();
                 window.scrollTo({ top: 0, behavior: 'smooth' });
                 if(navMenu && navMenu.classList.contains('active')) {
