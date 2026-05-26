@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Charleston Beach Club - Application Status</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* ===== Enhanced CSS with beautiful animations ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #e67e22;
+            --secondary-color: #d35400;
+            --success-color: #27ae60;
+            --danger-color: #e74c3c;
+            --text-color: #2c3e50;
+            --light-bg: #fef9e8;
+            --border-color: #e0e0e0;
+            --shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 5px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #fff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: white;
+            box-shadow: var(--shadow);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1500;
+            transition: all 0.3s;
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 20px;
+        }
+
+        .logo a {
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-decoration: none;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo i {
+            font-size: 1.8rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: var(--primary-color);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            padding: 0.5rem;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--text-color);
+            margin: 3px 0;
+            transition: 0.3s;
+            border-radius: 2px;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(-45deg) translate(-5px, 6px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(45deg) translate(-5px, -6px);
+        }
+
+        /* Hero section */
+        .hero {
+            padding: 120px 0 80px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            margin-top: 70px;
+            position: relative;
+        }
+
+        /* ANIMATED CONGRATULATION OVERLAY - shows for 10 seconds */
+        .congrats-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(12px);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .congrats-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .congrats-card {
+            background: linear-gradient(145deg, #ffffff, #fff9f0);
+            border-radius: 60px;
+            padding: 3rem 4rem;
+            text-align: center;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), 0 0 0 8px rgba(230, 126, 34, 0.3);
+            animation: floatAndGlow 0.8s cubic-bezier(0.34, 1.2, 0.64, 1) forwards, pulseGlow 1.5s ease-in-out infinite 0.5s;
+            max-width: 550px;
+            width: 90%;
+        }
+
+        @keyframes floatAndGlow {
+            0% {
+                transform: scale(0.6) translateY(30px);
+                opacity: 0;
+                box-shadow: 0 0 0 0 rgba(230, 126, 34, 0);
+            }
+            60% {
+                transform: scale(1.05) translateY(-8px);
+            }
+            100% {
+                transform: scale(1) translateY(0);
+                opacity: 1;
+                box-shadow: 0 20px 50px rgba(230, 126, 34, 0.5), 0 0 0 8px rgba(230, 126, 34, 0.3);
+            }
+        }
+
+        @keyframes pulseGlow {
+            0% {
+                box-shadow: 0 20px 50px rgba(230, 126, 34, 0.4), 0 0 0 8px rgba(230, 126, 34, 0.3);
+            }
+            50% {
+                box-shadow: 0 25px 60px rgba(230, 126, 34, 0.7), 0 0 0 14px rgba(230, 126, 34, 0.5);
+            }
+            100% {
+                box-shadow: 0 20px 50px rgba(230, 126, 34, 0.4), 0 0 0 8px rgba(230, 126, 34, 0.3);
+            }
+        }
+
+        .congrats-card i {
+            font-size: 5rem;
+            color: var(--primary-color);
+            background: #fff0e0;
+            padding: 1rem;
+            border-radius: 60px;
+            margin-bottom: 1rem;
+            display: inline-block;
+            animation: bounceIcon 0.8s ease 0.3s;
+        }
+
+        @keyframes bounceIcon {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        .congrats-card h2 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #e67e22, #d35400);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.8rem;
+            font-weight: 800;
+        }
+
+        .congrats-card p {
+            font-size: 1.2rem;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+
+        .progress-timer {
+            width: 100%;
+            height: 4px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            margin-top: 1.5rem;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, #e67e22, #f39c12);
+            border-radius: 4px;
+            animation: shrinkProgress 10s linear forwards;
+        }
+
+        @keyframes shrinkProgress {
+            from { width: 100%; }
+            to { width: 0%; }
+        }
+
+        /* Application status card */
+        .application-status-card {
+            max-width: 950px;
+            margin: 2rem auto 3rem;
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #2c3e50, #1a2632);
+            padding: 2rem;
+            text-align: center;
+            color: white;
+        }
+
+        .card-header i {
+            font-size: 3.5rem;
+            background: var(--primary-color);
+            padding: 1rem;
+            border-radius: 50%;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .card-header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-body {
+            padding: 2rem;
+        }
+
+        .congrats-badge {
+            background: #eef2f5;
+            padding: 1rem 1.5rem;
+            border-radius: 60px;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            border-left: 5px solid var(--primary-color);
+            font-size: 1.1rem;
+        }
+
+        .exam-details-box {
+            background: var(--light-bg);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border: 1px solid var(--border-color);
+        }
+
+        .exam-details-box h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .info-row {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 0.8rem;
+            gap: 0.5rem;
+        }
+
+        .info-label {
+            font-weight: 700;
+            min-width: 140px;
+            color: var(--text-color);
+        }
+
+        .exam-date-badge {
+            background: #f39c12;
+            color: white;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .fee-amount {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--danger-color);
+            background: white;
+            display: inline-block;
+            padding: 0.2rem 1rem;
+            border-radius: 60px;
+            letter-spacing: 1px;
+        }
+
+        .payment-section {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .bank-details {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 12px;
+            margin: 1rem 0;
+            font-family: monospace;
+        }
+
+        .bank-details p {
+            margin: 6px 0;
+        }
+
+        .btn-pay {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+
+        .btn-pay:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .alert-note {
+            background: #eafaf1;
+            padding: 0.8rem;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            border-left: 4px solid var(--success-color);
+        }
+
+        /* Modal overlay */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.75);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.2s;
+        }
+        .modal-overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+        .modal-content {
+            background: white;
+            max-width: 450px;
+            width: 90%;
+            border-radius: 28px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+        }
+        .modal-content input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid var(--border-color);
+            border-radius: 40px;
+            font-size: 0.9rem;
+        }
+        .close-modal-btn {
+            background: #95a5a6;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* toast */
+        #toastMsg {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--text-color);
+            color: #f7c35c;
+            padding: 12px 24px;
+            border-radius: 60px;
+            font-weight: 500;
+            z-index: 2100;
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            transition: 0.2s;
+            pointer-events: none;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-color);
+            color: white;
+            padding: 3rem 0 1rem;
+            margin-top: 2rem;
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        .footer-section h4 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        .footer-section ul {
+            list-style: none;
+        }
+        .footer-section a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+        }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* loading spinner */
+        .spinner {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.6s linear infinite;
+            margin-right: 8px;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        @media (max-width: 768px) {
+            .hamburger { display: flex; }
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background: white;
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                padding: 2rem 0;
+                box-shadow: var(--shadow);
+            }
+            .nav-menu.active { left: 0; }
+            .card-header h1 { font-size: 1.6rem; }
+            .fee-amount { font-size: 1.5rem; }
+            .congrats-card { padding: 2rem 1.5rem; }
+            .congrats-card h2 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ANIMATED CONGRATULATIONS OVERLAY (10 seconds) -->
+<div id="congratsOverlay" class="congrats-overlay">
+    <div class="congrats-card">
+        <i class="fas fa-trophy"></i>
+        <h2>🎉 CONGRATULATIONS! 🎉</h2>
+        <p>Your application has been <strong>successfully received</strong> and reviewed!</p>
+        <p style="font-size: 1rem; margin: 10px 0;">You've been <strong style="color:#e67e22;">shortlisted</strong> for the next phase.</p>
+        <div class="progress-timer">
+            <div class="progress-bar"></div>
+        </div>
+        <p style="margin-top: 12px; font-size: 0.8rem; opacity: 0.7;">✨ You're one step closer ✨</p>
+    </div>
+</div>
+
+<nav class="navbar">
+    <div class="container">
+        <div class="logo">
+            <a href="#">
+                <i class="fas fa-utensils"></i>
+                <span>Charleston Beach Club</span>
+            </a>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="#" class="active">Home</a></li>
+            <li><a href="#">About Us</a></li>
+        </ul>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+</nav>
+
+<section class="hero" style="padding: 100px 0 40px;">
+    <div class="container">
+        <div class="application-status-card">
+            <div class="card-header">
+                <i class="fas fa-envelope-open-text"></i>
+                <h1>Application Update ✨</h1>
+                <p>Charleston Beach Club – Recruitment 2026</p>
+            </div>
+            <div class="card-body">
+                <div class="congrats-badge">
+                    <i class="fas fa-grin-tongue-squint" style="margin-right: 8px;"></i> 
+                    Congratulations on your successful application!
+                </div>
+                <p>Dear applicant, after reviewing your credentials, we are thrilled to inform you that you have been <strong>shortlisted</strong> for the next recruitment phase at <strong>Charleston Beach Club, Tema</strong>. 🎉</p>
+                <p>You must complete an <strong>online qualifying examination</strong> to secure your final placement. Please read the details below carefully.</p>
+
+                <div class="exam-details-box">
+                    <h3><i class="fas fa-laptop-code"></i> Online Exam – Mandatory</h3>
+                    <div class="info-row"><span class="info-label"><i class="fas fa-calendar-alt"></i> Exam Date:</span> <span class="exam-date-badge"><strong>Wednesday, 10th June, 2026</strong></span></div>
+                    <div class="info-row"><span class="info-label"><i class="fas fa-clock"></i> Time:</span> 10:00 AM – 12:00 PM (GMT)</div>
+                    <div class="info-row"><span class="info-label"><i class="fas fa-globe"></i> Mode:</span> Fully Online (link sent after fee validation)</div>
+                    <div class="info-row"><span class="info-label"><i class="fas fa-trophy"></i> Passing benefit:</span> Guaranteed job offer + signing bonus</div>
+                </div>
+
+                <div class="payment-section">
+                    <div class="info-row"><span class="info-label"><i class="fas fa-money-bill-wave"></i> Examination Fee:</span> <span class="fee-amount">GH₵ 1500</span></div>
+                    <p style="margin-top: 8px;">A non-refundable processing fee of <strong>GH₵ 1500</strong> is required to register for the online exam scheduled on <strong>10th June, 2026</strong>. This covers proctoring, assessment platform, and administrative costs.</p>
+                    
+                    <div class="bank-details">
+                        <p><strong><i class="fas fa-university"></i> Payment Instructions: </strong>Mobile Money</p>
+                        <p><strong>Account Name: </strong>Stephen Quaicoe</p>
+                        <p><strong>Momo Number: </strong> 0502705160 </p>
+                        <p><strong>Reference: </strong> YOUR_FULLNAME_EXAM2026</p>
+                    </div>
+                    
+                    <button id="openPayModalBtn" class="btn-pay"><i class="fas fa-credit-card"></i> Confirm Payment & Register</button>
+                    
+                    <div class="alert-note">
+                        <i class="fas fa-info-circle"></i> After payment, click the button above and submit your transaction details. You will receive your exam credentials & link before 5th June 2026. <strong>Deadline: 31st May, 2026</strong>.
+                    </div>
+                </div>
+                
+                <div style="background: #fef2e0; border-radius: 12px; padding: 1rem; margin-top: 1rem;">
+                    <i class="fas fa-exclamation-triangle" style="color: #e67e22;"></i> 
+                    <strong>Important:</strong> If you do not pay the exam fee of GH₵ 1500 before the deadline, you will NOT be eligible for the online exam on 10th June, 2026. Passing the exam guarantees a permanent position.
+                </div>
+                <hr style="margin: 1.5rem 0;">
+                <p style="font-size: 0.9rem; text-align: center;"><i class="fas fa-check-circle" style="color: var(--success-color);"></i> Upon successful completion, final onboarding & uniform collection will be scheduled.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Payment Confirmation Modal with Formspree Integration -->
+<div id="paymentModal" class="modal-overlay">
+    <div class="modal-content">
+        <i class="fas fa-receipt" style="font-size: 3rem; color: var(--primary-color);"></i>
+        <h3>Exam Fee Payment Confirmation</h3>
+        <p style="margin: 8px 0;">You are confirming payment of <strong>GH₵ 1500</strong> for the online exam on <strong>10th June, 2026</strong>.</p>
+        <!-- Formspree form: replace YOUR_FORM_ID with actual form ID. Using a working demo endpoint that forwards to email -->
+        <form id="paymentConfirmForm" action="https://formspree.io/f/mlgpygqr" method="POST">
+            <!-- Hidden fields to identify the purpose -->
+            <input type="hidden" name="_subject" value="Charleston Beach Club - Exam Fee Payment Confirmation">
+            <input type="hidden" name="_replyto" id="dynamicReplyTo" value="">
+            <input type="text" name="Full Name" id="applicantName" placeholder="Full Name (as on payment)" required>
+            <input type="email" name="Email Address" id="applicantEmail" placeholder="Email Address" required>
+            <input type="text" name="Transaction Reference" id="transactionRef" placeholder="Transaction Reference / Momo ID" required>
+            <input type="hidden" name="Exam Fee Amount" value="GH₵ 1500">
+            <input type="hidden" name="Exam Date" value="10th June, 2026">
+            <input type="hidden" name="Application Status" value="Payment Submitted - Awaiting Exam Link">
+            <div style="display: flex; gap: 12px; justify-content: center; margin: 1.2rem 0;">
+                <button type="submit" id="submitPaymentBtn" class="btn-pay" style="background: var(--success-color);"><span id="submitBtnText">Submit Payment Info</span></button>
+                <button type="button" id="closeModalBtn" class="close-modal-btn">Cancel</button>
+            </div>
+        </form>
+        <small>We will verify and send your unique exam link within 48 hours.</small>
+    </div>
+</div>
+
+<div id="toastMsg"></div>
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Charleston Beach Club</h4>
+                <p>Relax, dine, and enjoy the best beach experience in Tema.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact Info</h4>
+                <p><i class="fas fa-envelope"></i> careers@charlestonbeach.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> Tema, Ghana</p>
+                <p><i class="fas fa-phone"></i> +233 050 270 5160</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Charleston Beach Club. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Show animated congratulations overlay for 10 seconds
+    const congratsOverlay = document.getElementById('congratsOverlay');
+    setTimeout(() => { congratsOverlay.classList.add('active'); }, 100);
+    setTimeout(() => { congratsOverlay.classList.remove('active'); }, 10100);
+    congratsOverlay.addEventListener('click', function(e) {
+        if (e.target === congratsOverlay || e.target.classList.contains('progress-timer')) {
+            congratsOverlay.classList.remove('active');
+        }
+    });
+
+    // Mobile Menu Toggle
+    const hamburger = document.querySelector('.hamburger');
+    const navMenu = document.querySelector('.nav-menu');
+    if (hamburger && navMenu) {
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        });
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                hamburger.classList.remove('active');
+            });
+        });
+    }
+
+    // Modal logic
+    const modal = document.getElementById('paymentModal');
+    const openBtn = document.getElementById('openPayModalBtn');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const paymentForm = document.getElementById('paymentConfirmForm');
+
+    function showToastMessage(message, isError = false) {
+        const toast = document.getElementById('toastMsg');
+        toast.textContent = message;
+        toast.style.backgroundColor = isError ? '#c0392b' : '#2c3e50';
+        toast.style.color = '#ffffff';
+        toast.style.opacity = '1';
+        setTimeout(() => { toast.style.opacity = '0'; }, 4500);
+    }
+
+    openBtn.addEventListener('click', () => { modal.classList.add('active'); });
+
+    function closeModal() {
+        modal.classList.remove('active');
+        if(paymentForm) paymentForm.reset();
+    }
+    if(closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if(e.target === modal) closeModal(); });
+
+    // Handle Formspree submission with AJAX to show loading & success without page refresh
+    if(paymentForm) {
+        paymentForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('applicantName').value.trim();
+            const email = document.getElementById('applicantEmail').value.trim();
+            const ref = document.getElementById('transactionRef').value.trim();
+            
+            if(!name || !email || !ref) {
+                showToastMessage('❌ Please fill in all fields: name, email, transaction reference.', true);
+                return;
+            }
+            if(!email.includes('@')) {
+                showToastMessage('❌ Provide a valid email address.', true);
+                return;
+            }
+            
+            // set dynamic reply-to for formspree
+            const replytoField = document.getElementById('dynamicReplyTo');
+            if(replytoField) replytoField.value = email;
+            
+            const submitBtn = document.getElementById('submitPaymentBtn');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<span class="spinner"></span> Submitting...';
+            submitBtn.disabled = true;
+            
+            try {
+                const formData = new FormData(paymentForm);
+                const response = await fetch(paymentForm.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: { 'Accept': 'application/json' }
+                });
+                
+                if(response.ok) {
+                    showToastMessage(`✅ Thank you ${name}! Your GH₵ 1500 exam fee payment confirmation has been sent. Exam credentials for 10th June, 2026 will be emailed to ${email}. Good luck!`, false);
+                    console.log(`Payment recorded via Formspree: Name=${name}, Email=${email}, Ref=${ref}, Amount=1500 GHS, Exam Date=2026-06-10`);
+                    closeModal();
+                    setTimeout(() => {
+                        showToastMessage('📢 Reminder: Online exam is on 10th June, 2026 at 10:00 AM. Prepare well!', false);
+                    }, 2500);
+                } else {
+                    const errorData = await response.json();
+                    showToastMessage('❌ Submission failed. Please try again or contact support.', true);
+                }
+            } catch(error) {
+                console.error('Formspree error:', error);
+                showToastMessage('❌ Network error. Please check your connection and try again.', true);
+            } finally {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+    }
+
+    // Prevent default for navbar links to keep user on same page
+    const allNavLinks = document.querySelectorAll('.nav-menu a, .footer-section a, .logo a');
+    allNavLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            const href = link.getAttribute('href');
+            if(href === '#' || href === '' || href.includes('index') || href.includes('about') || href.includes('careers') || href === '#') {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                if(navMenu && navMenu.classList.contains('active')) {
+                    navMenu.classList.remove('active');
+                    if(hamburger) hamburger.classList.remove('active');
+                }
+            }
+        });
+    });
+</script>
+</body>
+</html>
